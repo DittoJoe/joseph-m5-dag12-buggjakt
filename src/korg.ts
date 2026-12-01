@@ -11,9 +11,10 @@ export function laggTill(korg: KorgRad[], id: number | string): KorgRad[] {
 }
 
 export function taBort(korg: KorgRad[], id: number | string): KorgRad[] {
+  let resultat = undefined;
   const index = korg.findIndex((rad) => rad.id === Number(id));
-  korg.splice(index, 1);
-  return korg;
+  resultat = korg.toSpliced(index, 1);
+  return resultat;
 }
 
 export function totalPris(korg: KorgRad[], meny: Ratt[]): number {
